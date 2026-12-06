@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de tienda</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="src/datos.js" defer></script>
+  <script src="src/interfaz.js" defer></script>
+  <script src="src/main.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Catálogo de tienda</h1>
+      <p>Consultá productos y encontrá lo que buscás.</p>
+    </header>
+    <section aria-labelledby="catalogo-titulo">
+      <div class="encabezado">
+        <h2 id="catalogo-titulo">Productos</h2>
+        <button id="cargar" type="button">Cargar productos</button>
+      </div>
+      <p id="mensaje" role="status" aria-live="polite">Presioná Cargar productos para consultar el catálogo.</p>
+      <div class="filtros">
+        <label>Buscar por nombre
+          <input id="buscar" type="search" placeholder="Ej. perfume" disabled>
+        </label>
+        <label>Categoría
+          <select id="categoria" disabled><option value="">Todas</option></select>
+        </label>
+        <label>Ordenar
+          <select id="orden" disabled>
+            <option value="nombre">Nombre</option>
+            <option value="precio">Precio: menor a mayor</option>
+          </select>
+        </label>
+      </div>
+      <p id="resumen">Todavía no hay productos cargados.</p>
+      <ul id="productos" class="productos" aria-label="Productos del catálogo"></ul>
+      <p id="vacio" hidden>No hay productos que coincidan.</p>
+    </section>
+  </main>
+</body>
+</html>
