@@ -1,6 +1,8 @@
 (function (app) {
   "use strict";
   const API = "https://dummyjson.com/products?limit=0";
+  const normalizar = (valor) => String(valor).normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
 
   function convertir(respuesta) {
     if (!respuesta || !Array.isArray(respuesta.products)) {
@@ -12,7 +14,8 @@
         throw new Error("Algunos productos llegaron incompletos.");
       }
       const { id, title, price, category = "Sin categoría", stock = 0 } = item;
-      return { id, nombre: title.trim(), precio: price, categoria: category,
+      return { id, nombre: title.trim(), nombreBusqueda: normalizar(title.trim()),
+        precio: price, categoria: category,
         unidades: Number.isFinite(stock) ? stock : 0 };
     });
   }
@@ -35,9 +38,9 @@
   }
 
   function filtrar(productos, { busqueda = "", categoria = "", orden = "nombre" } = {}) {
-    const texto = busqueda.trim().toLocaleLowerCase("es");
+    const texto = normalizar(busqueda.trim());
     const resultado = productos.filter((p) =>
-      p.nombre.toLocaleLowerCase("es").includes(texto) && (!categoria || p.categoria === categoria));
+      p.nombreBusqueda.includes(texto) && (!categoria || p.categoria === categoria));
     return [...resultado].sort(orden === "precio"
       ? (a, b) => a.precio - b.precio || a.nombre.localeCompare(b.nombre, "es")
       : (a, b) => a.nombre.localeCompare(b.nombre, "es"));
