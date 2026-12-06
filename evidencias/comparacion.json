@@ -1,0 +1,6 @@
+{
+  "escenario": "Cuatro pulsaciones consecutivas tras cargar el catálogo",
+  "metodo": "Número de llamadas a filtrar() observadas en jsdom, sin medir tiempo real",
+  "antes": 4,
+  "despues": 1
+}

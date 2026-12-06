@@ -1,0 +1,13 @@
+✔ Transforma sin alterar la respuesta y filtra, ordena y busca acentos (96.530882ms)
+✔ Respuestas vacías e incompletas se distinguen (21.262769ms)
+✔ HTTP, JSON, red y timeout producen errores legibles (17.444399ms)
+✔ Carga el catálogo, agrupa pulsaciones y conserva productos si falla la recarga (257.108733ms)
+✔ El catálogo muestra texto sin interpretar HTML y anuncia resultados (17.724123ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 838.960089
